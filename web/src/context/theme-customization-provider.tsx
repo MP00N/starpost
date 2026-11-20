@@ -121,9 +121,19 @@ export function ThemeCustomizationProvider(props: {
     }),
     [appearance]
   )
-  const [presetOverride, setPresetOverride] = useState<ThemePreset | null>(() =>
-    readThemePreference(THEME_STORAGE_KEYS.preset, THEME_PRESET_VALUES, null)
-  )
+  const [presetOverride, setPresetOverride] = useState<ThemePreset | null>(() => {
+    // A browser that visited before this fork shipped 星驿 has `default` — or
+    // nothing — stored, and the default preset is now `starpost`. Treat the
+    // untouched legacy default as "no choice made" so those visitors land on
+    // the shipped design instead of the bare upstream one. An explicit choice
+    // of any other preset is still honoured.
+    const stored = readThemePreference<ThemePreset>(
+      THEME_STORAGE_KEYS.preset,
+      THEME_PRESET_VALUES,
+      null
+    )
+    return stored === 'default' ? null : stored
+  })
   const [fontOverride, setFontOverride] = useState<ThemeFont | null>(() =>
     readThemePreference(THEME_STORAGE_KEYS.font, THEME_FONT_VALUES, null)
   )
