@@ -29,8 +29,15 @@ const (
 	SystemTaskTypeMultiKeyRecovery     = "multi_key_recovery"
 	SystemTaskTypeMoneroPaymentMonitor = "monero_payment_monitor"
 	SystemTaskTypeMoneroAddressAudit   = "monero_address_audit"
-	SystemTaskTypeChannelBalance       = "channel_balance"
+SystemTaskTypeChannelBalance       = "channel_balance"
 	SystemTaskTypeCleanup              = "system_task_cleanup"
+	// SystemTaskTypePricingSync adopts the official price list. It is the only
+	// scheduled job that writes prices, so a bad run has to be reversible.
+	SystemTaskTypePricingSync = "pricing_sync"
+	// SystemTaskTypeIconSync fills in model and vendor brand marks from the
+	// upstream metadata feed. Separate from pricing so a pricing failure cannot
+	// block icon updates, which have no such hazard.
+	SystemTaskTypeIconSync = "icon_sync"
 
 	systemTaskCleanupBatchSize = 500
 )

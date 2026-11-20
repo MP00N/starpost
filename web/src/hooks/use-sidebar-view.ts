@@ -32,6 +32,7 @@ import { useAuthStore } from '@/stores/auth-store'
 
 import { useSidebarConfig } from './use-sidebar-config'
 import { useSidebarData } from './use-sidebar-data'
+import { useOpenAnomalyCount } from '@/features/reconciliation/use-open-anomaly-count'
 
 /** Sentinel key used for the root navigation in animation `key=` props */
 const ROOT_VIEW_KEY = '__root'
@@ -53,8 +54,14 @@ export function useSidebarView(): ResolvedSidebarView {
   const { t } = useTranslation()
   const pathname = useLocation({ select: (l) => l.pathname })
   const userRole = useAuthStore((s) => s.auth.user?.role)
-  const modelPricingBadge = useModelPricingIssueBadge()
-  const badges: SidebarBadges = { modelPricing: modelPricingBadge }
+const modelPricingBadge = useModelPricingIssueBadge()
+  const openAnomalies = useOpenAnomalyCount()
+  const badges: SidebarBadges = {
+    modelPricing: modelPricingBadge,
+    // 0 anomalies shows nothing rather than a permanent "0", which would train
+    // the eye to ignore the badge entirely.
+    billingAnomaly: openAnomalies > 0 ? String(openAnomalies) : undefined,
+  }
   const rootSidebarData = useSidebarData(badges)
   const configFilteredRoot = useSidebarConfig(rootSidebarData.navGroups)
 

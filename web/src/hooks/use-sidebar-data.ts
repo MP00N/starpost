@@ -30,10 +30,12 @@ import {
   MessageSquare,
   PlugZap,
   Radio,
+  Scale,
   ServerCog,
   Settings,
   ShieldCheck,
   Ticket,
+  TrendingUp,
   User,
   Users,
   Wallet,
@@ -156,6 +158,19 @@ export function useSidebarData(badges: SidebarBadges = {}): SidebarData {
         id: 'admin',
         title: t('Admin'),
         items: [
+          {
+            title: t('Reconciliation'),
+            url: '/reconciliation',
+            icon: Scale,
+            // Open anomalies raise a count here; without it nobody opens the
+            // page and the ledger is useless.
+            badge: badges.billingAnomaly,
+          },
+          {
+            title: t('Profit & loss'),
+            url: '/model-profit',
+            icon: TrendingUp,
+          },
           {
             title: t('Channels'),
             url: '/channels',
