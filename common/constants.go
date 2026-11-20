@@ -12,14 +12,18 @@ import (
 
 var StartTime = time.Now().Unix() // unit: second
 var Version = "v0.0.0"            // this hard coding will be replaced automatically when building, no need to manually change
-var SystemName = "New API"
+// 星驿的站点名与标识。这两条是数据库里没有对应记录时用的内置值；管理员设置过
+// 就以库里的为准（见 model.EnsureStarPostBranding）。
+var SystemName = "星驿"
 var Footer = ""
 
 // UserBannedMessage is optional administrator-controlled HTML shown when a
 // disabled account attempts to sign in. An empty value uses the translated
 // default message.
 var UserBannedMessage = ""
-var Logo = ""
+// 星驿标识。空串表示「没设置」—— 前端因此回落到自己的默认图标；把它写成
+// 星驿的 svg 可以让接口一上来就给对图，省掉一次闪烁。
+var Logo = "/starpost-mark.svg"
 var TopUpLink = ""
 
 // var ChatLink = ""

@@ -369,6 +369,11 @@ func InitResources() error {
 		if err := model.MigrateSensitiveWords(); err != nil {
 			common.SysError(common.LogText("failed to migrate sensitive words: %s", err.Error()))
 		}
+		// 星驿的名称与标识：库里没有才写，有就保持不动。
+		// 必须在 InitOptionMap 之前，否则本次启动读到的还是内置的 "New API"。
+		if err := model.EnsureStarPostBranding(); err != nil {
+			common.SysError("failed to apply StarPost branding defaults: " + err.Error())
+		}
 	}
 	if err := model.InitOptionMap(); err != nil {
 		return fmt.Errorf("initialize options: %w", err)
