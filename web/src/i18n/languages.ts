@@ -100,3 +100,28 @@ export function toIntlLocale(value?: string | null): string | undefined {
     return undefined
   }
 }
+
+/**
+ * Is this an interface language the 星驿 landing page is written for?
+ *
+ * The landing page is not a translated page with a Chinese theme on top — its
+ * copy is authored in Chinese and English, and the two read as the same page.
+ * The other locales carry machine translations of it, which turn the station's
+ * voice into something wooden and on some strings wrong. Rather than ship a
+ * worse page in four more languages, the landing page serves only the two it
+ * was written in and falls back to English for everything else. The console
+ * behind it stays fully translated in all seven.
+ */
+export function isLandingPageLanguage(value?: string | null): boolean {
+  return value === 'zhCN' || value === 'zhTW' || value === 'en'
+}
+
+/**
+ * The language the landing page should render in.
+ *
+ * Falls back to English rather than to `i18n.language`, because the point is
+ * to avoid rendering French copy that no one wrote.
+ */
+export function landingPageLanguage(value?: string | null): 'zhCN' | 'zhTW' | 'en' {
+  return value === 'zhCN' || value === 'zhTW' ? value : 'en'
+}

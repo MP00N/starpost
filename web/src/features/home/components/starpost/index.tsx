@@ -26,6 +26,8 @@ For commercial licensing, please contact support@quantumnous.com
  */
 import { Footer } from '@/components/layout/components/footer'
 import { useStatus } from '@/hooks/use-status'
+import { useLandingPageLanguage } from '@/i18n/use-landing-page-language'
+import { I18nextProvider } from 'react-i18next'
 
 import './starpost.css'
 
@@ -44,6 +46,7 @@ const DEFAULT_DOCS = 'https://docs.newapi.pro'
 
 export function StarpostHome(props: StarpostHomeProps) {
   const { status } = useStatus()
+  const { language, i18n } = useLandingPageLanguage()
   const configuredDocs = status?.docs_link
   const docsUrl =
     typeof configuredDocs === 'string' && configuredDocs.length > 0
@@ -51,19 +54,24 @@ export function StarpostHome(props: StarpostHomeProps) {
       : DEFAULT_DOCS
 
   return (
-    <div className='sp-page relative isolate w-full'>
-      {/* One 界格 for the whole scroll, not per section: the ruled columns are
-          the page's spine and they must run continuously. */}
-      <div aria-hidden='true' className='sp-kaige sp-kaige-page' />
-      {/* 山影 anchor to the viewport, not to the hero, so scrolling can never
-          expose the flat underside of the ranges. */}
-      <InkMountains />
-      <StarpostHero isAuthenticated={props.isAuthenticated} docsUrl={docsUrl} />
-      <StarpostBulletin />
-      <StarpostPass />
-      <StarpostPillars />
-      <StarpostClosing isAuthenticated={props.isAuthenticated} />
-      <Footer />
-    </div>
+    <I18nextProvider i18n={i18n}>
+      <div className='sp-page relative isolate w-full' lang={language === 'en' ? 'en' : 'zh-CN'}>
+        {/* One 界格 for the whole scroll, not per section: the ruled columns
+            are the page's spine and they must run continuously. */}
+        <div aria-hidden='true' className='sp-kaige sp-kaige-page' />
+        {/* 山影 anchor to the viewport, not to the hero, so scrolling can never
+            expose the flat underside of the ranges. */}
+        <InkMountains />
+        <StarpostHero
+          isAuthenticated={props.isAuthenticated}
+          docsUrl={docsUrl}
+        />
+        <StarpostBulletin />
+        <StarpostPass />
+        <StarpostPillars />
+        <StarpostClosing isAuthenticated={props.isAuthenticated} />
+        <Footer />
+      </div>
+    </I18nextProvider>
   )
 }
