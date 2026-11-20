@@ -33,9 +33,10 @@ import {
   ModelCardGrid,
   ModelDetailsDrawer,
 } from './components'
-import { EXCLUDED_GROUPS, FILTER_ALL, VIEW_MODES } from './constants'
+import { EXCLUDED_GROUPS, VIEW_MODES } from './constants'
 import { useFilters } from './hooks/use-filters'
 import { usePricingData } from './hooks/use-pricing-data'
+import { getGroupDescription } from './lib/model-helpers'
 
 export function Pricing() {
   const { t } = useTranslation()
@@ -118,14 +119,16 @@ export function Pricing() {
     clearSearch()
   }, [clearFilters, clearSearch])
 
-  const selectedGroupDescription =
-    groupFilter !== FILTER_ALL
-      ? (
-          usableGroup[groupFilter]?.desc ||
-          modelSquareGroupDescriptions[groupFilter] ||
-          ''
-        ).trim()
-      : ''
+  // Read through getGroupDescription rather than off a `{desc}` field: the value
+  // on `/api/pricing` is the description string itself, and reading `.desc` off
+  // a string yields undefined with no error at all. The extra
+  // `model_square_group_descriptions` lookup stays for installs that hide groups
+  // from `usable_group` while still wanting the description shown.
+  const selectedGroupDescription = (
+    getGroupDescription(usableGroup, groupFilter) ||
+    modelSquareGroupDescriptions[groupFilter] ||
+    ''
+  ).trim()
 
   const renderPricingContent = () => {
     if (filteredModels.length === 0) {

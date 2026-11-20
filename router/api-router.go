@@ -168,6 +168,22 @@ func SetApiRouter(router *gin.Engine) {
 
 			adminRoute := userRoute.Group("/")
 			adminRoute.Use(middleware.AdminAuth())
+			// 对账：汇总消费日志并反查计费偏差（只读）
+			adminRoute.GET("/reconciliation", controller.GetReconciliationAudit)
+			// 计费异常：持久化记录，可标记已解决并进回收站
+			adminRoute.GET("/billing-anomalies", controller.GetBillingAnomalies)
+			adminRoute.POST("/billing-anomalies/:id/resolve", controller.ResolveBillingAnomaly)
+			adminRoute.DELETE("/billing-anomalies/purge", controller.PurgeResolvedAnomalies)
+			adminRoute.GET("/billing-anomalies/count", controller.GetOpenAnomalyCount)
+			// 盈亏：按真实调用记录算毛利，亏损模型自动下架
+			adminRoute.GET("/model-profit", controller.GetModelProfitHandler)
+			adminRoute.GET("/model-loss-holds", controller.GetModelLossHolds)
+			adminRoute.POST("/model-loss-holds/force-list", controller.ForceListModel)
+			adminRoute.POST("/model-loss-holds/release", controller.ReleaseModelHold)
+			// 上游进价：盈亏判定的成本口径，可从 new-api 上游一键导入
+			adminRoute.GET("/upstream-cost", controller.GetUpstreamCost)
+			adminRoute.POST("/upstream-cost/import", controller.ImportUpstreamCost)
+			adminRoute.POST("/upstream-cost/set", controller.SetUpstreamCost)
 			{
 				adminRoute.GET("/", controller.GetAllUsers)
 				adminRoute.GET("/topup", controller.GetAllTopUps)
@@ -308,6 +324,15 @@ func SetApiRouter(router *gin.Engine) {
 		{
 			ratioSyncRoute.GET("/channels", controller.GetSyncableChannels)
 			ratioSyncRoute.POST("/fetch", controller.FetchUpstreamRatios)
+			// Official price synchronization. Preview is a dry run; trigger
+			// queues the same job the scheduler runs.
+			ratioSyncRoute.GET("/official/status", controller.GetPricingSyncStatus)
+			ratioSyncRoute.POST("/official/preview", controller.PreviewPricingSync)
+			ratioSyncRoute.POST("/official/run", controller.TriggerPricingSync)
+			// Official icon synchronization: same preview/run split.
+			ratioSyncRoute.GET("/icons/status", controller.GetIconSyncStatus)
+			ratioSyncRoute.POST("/icons/preview", controller.PreviewIconSync)
+			ratioSyncRoute.POST("/icons/run", controller.TriggerIconSync)
 		}
 		taskPluginRoute := apiRouter.Group("/plugin/task")
 		taskPluginRoute.Use(middleware.RootAuth())
