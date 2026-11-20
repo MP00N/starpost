@@ -9116,6 +9116,7 @@
     "Edit {{group}}": "Изменить {{group}}",
     "{{count}} groups selected": "Выбрано групп: {{count}}",
     "Edit selected": "Изменить выбранные",
-    "Select groups to edit them together": "Выберите группы, чтобы изменить их вместе"
+    "Select groups to edit them together": "Выберите группы, чтобы изменить их вместе",
+    "preset.starpost": "Starpost"
   }
 }

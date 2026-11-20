@@ -9116,6 +9116,7 @@
     "Edit {{group}}": "編輯 {{group}}",
     "{{count}} groups selected": "已選取 {{count}} 個群組",
     "Edit selected": "編輯所選",
-    "Select groups to edit them together": "勾選群組後可批次編輯"
+    "Select groups to edit them together": "勾選群組後可批次編輯",
+    "preset.starpost": "星驛"
   }
 }

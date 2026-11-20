@@ -9116,6 +9116,7 @@
     "Edit {{group}}": "Edit {{group}}",
     "{{count}} groups selected": "{{count}} groups selected",
     "Edit selected": "Edit selected",
-    "Select groups to edit them together": "Select groups to edit them together"
+    "Select groups to edit them together": "Select groups to edit them together",
+    "preset.starpost": "Starpost"
   }
 }

@@ -20,6 +20,7 @@ import { useEffect, useCallback } from 'react'
 
 import { DEFAULT_SYSTEM_NAME, DEFAULT_LOGO } from '@/lib/constants'
 import { applyFaviconToDom, applySPAMetaToDom } from '@/lib/dom-utils'
+import { THEME_PRESET_VALUES } from '@/lib/theme-customization'
 import {
   useSystemConfigStore,
   type CurrencyConfig,
@@ -93,12 +94,16 @@ interface StatusApiResponse {
 
 function enumValue<T extends string>(
   value: unknown,
-  allowed: readonly T[],
+  // A Set rather than an array: the preset registry already publishes one, and
+  // a separate hand-kept array is what drifted out of sync in the first place.
+  allowed: ReadonlySet<T> | readonly T[],
   fallback: T
 ): T {
-  return typeof value === 'string' && allowed.includes(value as T)
-    ? (value as T)
-    : fallback
+  if (typeof value !== 'string') return fallback
+  const ok = Array.isArray(allowed)
+    ? (allowed as readonly T[]).includes(value as T)
+    : (allowed as ReadonlySet<T>).has(value as T)
+  return ok ? (value as T) : fallback
 }
 
 function normalizeAppearance(
@@ -133,18 +138,11 @@ function normalizeAppearance(
     ),
     defaultThemePreset: enumValue(
       value?.default_theme_preset,
-      [
-        'default',
-        'anthropic',
-        'simple-large',
-        'underground',
-        'rose-garden',
-        'lake-view',
-        'sunset-glow',
-        'forest-whisper',
-        'ocean-breeze',
-        'lavender-dream',
-      ],
+      // Derived from the preset registry rather than a hand-kept list. The
+      // hand-kept list drifted: it never learned about `starpost`, so the
+      // shipped default was read as invalid and silently fell back to
+      // `default`, which reads as "the whole design is gone".
+      THEME_PRESET_VALUES,
       defaults.defaultThemePreset
     ),
     defaultThemeFont: enumValue(

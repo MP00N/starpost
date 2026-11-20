@@ -20,6 +20,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
 import { DEFAULT_SYSTEM_NAME, DEFAULT_LOGO } from '@/lib/constants'
+import type { ThemePreset } from '@/lib/theme-customization'
 
 /** Aggregation bucket of the perf-metrics store, as configured by the admin. */
 export type PerfMetricsBucketTime = 'minute' | '5min' | 'hour'
@@ -49,17 +50,11 @@ export interface CurrencyConfig {
 
 export type SiteTheme = 'system' | 'light' | 'dark'
 export type SiteThemeOverride = 'none' | 'light' | 'dark'
-export type SiteThemePreset =
-  | 'default'
-  | 'anthropic'
-  | 'simple-large'
-  | 'underground'
-  | 'rose-garden'
-  | 'lake-view'
-  | 'sunset-glow'
-  | 'forest-whisper'
-  | 'ocean-breeze'
-  | 'lavender-dream'
+// Derived from the preset registry so a preset added there cannot be rejected
+// here. These two lists were kept by hand and drifted apart: `starpost` was the
+// shipped default in the registry but a type error in the store, so the site
+// silently fell back to `default` and rendered without the design.
+export type SiteThemePreset = ThemePreset
 
 export interface SiteAppearanceConfig {
   backgroundImage: string
@@ -129,7 +124,7 @@ export const DEFAULT_SITE_APPEARANCE: SiteAppearanceConfig = {
   authSplitImage: '',
   defaultTheme: 'system',
   defaultThemeOverride: 'none',
-  defaultThemePreset: 'default',
+  defaultThemePreset: 'starpost',
   defaultThemeFont: 'default',
   defaultThemeRadius: 'default',
   defaultThemeScale: 'default',

@@ -150,11 +150,15 @@ export function ThemeCustomizationProvider(props: {
 
   // Mirror state to the <body> via data-* attributes so theme-presets.css can
   // override CSS variables at the right cascade layer.
+//
+  // Always write the attribute, including for the default preset. Skipping it
+  // whenever the preset matched the default only worked while the default was
+  // `default`, whose tokens live in `:root`. The shipped default is now
+  // `starpost`, and its rules are all `[data-theme-preset='starpost']` — skip
+  // the attribute and every one of them goes dead, which looks exactly like
+  // "the whole design is missing".
   useLayoutEffect(() => {
-    applyAttribute(
-      'data-theme-preset',
-      preset === DEFAULT_THEME_CUSTOMIZATION.preset ? null : preset
-    )
+    applyAttribute('data-theme-preset', preset)
   }, [preset])
 
   // Resolve Auto into the preset font or the browser's sans-serif while

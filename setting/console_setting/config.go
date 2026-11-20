@@ -67,7 +67,7 @@ var defaultConsoleSetting = ConsoleSetting{
 	AuthPageStyle:              "centered",
 	DefaultTheme:               "system",
 	DefaultThemeOverride:       "none",
-	DefaultThemePreset:         "default",
+	DefaultThemePreset:         "starpost",
 	DefaultThemeFont:           "default",
 	DefaultThemeRadius:         "default",
 	DefaultThemeScale:          "default",
@@ -242,7 +242,7 @@ func ValidatePublicOption(key, value string) error {
 	case "default_theme_override":
 		return validateEnum(value, "none", "light", "dark")
 	case "default_theme_preset":
-		return validateEnum(value, "default", "anthropic", "simple-large", "underground", "rose-garden", "lake-view", "sunset-glow", "forest-whisper", "ocean-breeze", "lavender-dream")
+		return validateEnum(value, "starpost", "default", "anthropic", "simple-large", "underground", "rose-garden", "lake-view", "sunset-glow", "forest-whisper", "ocean-breeze", "lavender-dream")
 	case "default_theme_font":
 		return validateEnum(value, "default", "sans", "serif")
 	case "default_theme_radius":

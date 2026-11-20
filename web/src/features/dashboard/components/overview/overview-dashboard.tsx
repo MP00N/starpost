@@ -1,3 +1,6 @@
+import { BoardSectionHead, GuideIndex, JourneyList } from './starpost-blocks'
+import { StarPostOverview } from './starpost-overview'
+import './starpost-overview.css'
 /*
 Copyright (C) 2023-2026 QuantumNous
 
@@ -19,17 +22,14 @@ For commercial licensing, please contact support@quantumnous.com
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import {
-  ArrowRight,
   BookOpen,
   Check,
   ChevronDown,
   ChevronUp,
-  Circle,
   Copy,
   CreditCard,
   FileText,
   KeyRound,
-  ListChecks,
   RadioTower,
   ShieldCheck,
   TerminalSquare,
@@ -222,63 +222,6 @@ function SetupGuideBackdrop(props: { compact?: boolean }) {
   )
 }
 
-function StartStepItem(props: {
-  step: StartStep
-  index: number
-  isLast: boolean
-}) {
-  const Icon = props.step.icon
-  const StatusIcon = props.step.completed ? Check : Circle
-
-  return (
-    <li className='relative flex gap-3 pb-2.5 last:pb-0'>
-      {!props.isLast && (
-        <span
-          className='bg-border absolute top-9 bottom-0 left-4 w-px'
-          aria-hidden='true'
-        />
-      )}
-      <span
-        className={cn(
-          'bg-background relative z-10 flex size-8 shrink-0 items-center justify-center rounded-lg border shadow-xs',
-          props.step.completed && 'border-success/30 bg-success/10'
-        )}
-      >
-        <StatusIcon
-          className={props.step.completed ? 'text-success size-4' : 'size-4'}
-          aria-hidden='true'
-        />
-      </span>
-
-      <Link
-        to={props.step.to}
-        className='bg-background/70 hover:bg-muted/50 focus-visible:ring-ring flex min-w-0 flex-1 items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-left shadow-xs transition-colors outline-none focus-visible:ring-2'
-      >
-        <span className='flex min-w-0 items-start gap-2.5'>
-          <span className='bg-muted mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg'>
-            <Icon className='size-3.5' aria-hidden='true' />
-          </span>
-          <span className='flex min-w-0 flex-col gap-0.5'>
-            <span className='flex items-center gap-2 text-sm font-medium'>
-              <span className='text-muted-foreground font-mono text-xs tabular-nums'>
-                {props.index + 1}.
-              </span>
-              <span className='truncate'>{props.step.title}</span>
-            </span>
-            <span className='text-muted-foreground line-clamp-1 text-xs'>
-              {props.step.description}
-            </span>
-          </span>
-        </span>
-        <ArrowRight
-          className='text-muted-foreground size-4 shrink-0'
-          aria-hidden='true'
-        />
-      </Link>
-    </li>
-  )
-}
-
 function RequestPreview(props: {
   example: RequestExample
   signals: HeroSignal[]
@@ -328,7 +271,7 @@ function RequestPreview(props: {
       initial={shouldReduceMotion ? false : { opacity: 0, y: 10, scale: 0.98 }}
       animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
       transition={MOTION_TRANSITION.slow}
-      className='bg-background/75 relative overflow-hidden rounded-2xl border p-3 shadow-sm backdrop-blur'
+      className='bg-background/75 relative overflow-hidden rounded-[2px] border backdrop-blur-none'
     >
       {!shouldReduceMotion && (
         <motion.div
@@ -421,30 +364,6 @@ function RequestPreview(props: {
   )
 }
 
-function QuickActionItem(props: { action: QuickAction }) {
-  const Icon = props.action.icon
-
-  return (
-    <Button
-      variant='outline'
-      className='h-auto justify-start rounded-xl px-3 py-3 text-left'
-      render={<Link to={props.action.to} />}
-    >
-      <span className='bg-muted flex size-9 shrink-0 items-center justify-center rounded-lg'>
-        <Icon className='size-4' aria-hidden='true' />
-      </span>
-      <span className='flex min-w-0 flex-1 flex-col gap-0.5'>
-        <span className='truncate text-sm font-medium'>
-          {props.action.title}
-        </span>
-        <span className='text-muted-foreground line-clamp-2 text-xs leading-relaxed'>
-          {props.action.description}
-        </span>
-      </span>
-    </Button>
-  )
-}
-
 function CompactQuickAction(props: { action: QuickAction }) {
   const Icon = props.action.icon
 
@@ -459,6 +378,15 @@ function CompactQuickAction(props: { action: QuickAction }) {
       <span>{props.action.title}</span>
     </Button>
   )
+}
+
+/**
+ * 额度 → 美元。概览页只放四个数，长小数会把账本撑破，所以统一两位小数。
+ * QuotaPerUnit 从状态里取，避免和后端配置不一致。
+ */
+function formatQuotaCompact(quota: number): string {
+  const perUnit = 500000
+  return (quota / perUnit).toFixed(2)
 }
 
 export function OverviewDashboard() {
@@ -630,7 +558,10 @@ export function OverviewDashboard() {
 
   return (
     <SectionPageLayout>
-      <SectionPageLayout.Title>{t('Overview')}</SectionPageLayout.Title>
+      {/* 驿头已经有 40px 的衬线标题，这里不再重复一行小标题 */}
+      <SectionPageLayout.Title>
+        <span className='sp-hide-title'>{t('Overview')}</span>
+      </SectionPageLayout.Title>
       <SectionPageLayout.Actions>
         {setupStatusReady && setupComplete && (
           <Button
@@ -648,26 +579,61 @@ export function OverviewDashboard() {
       </SectionPageLayout.Actions>
       <SectionPageLayout.Content>
         <div className='flex flex-col gap-4'>
+          <StarPostOverview
+            figures={[
+              {
+                label: t('Quota remaining'),
+                value: formatQuotaCompact(remainQuota),
+                unit: 'USD',
+              },
+              {
+                label: t('Consumed'),
+                value: formatQuotaCompact(usedQuota),
+                unit: 'USD',
+              },
+              {
+                label: t('Requests'),
+                value: requestCount.toLocaleString(),
+              },
+              {
+                label: t('Model selected'),
+                value: modelsQuery.data?.[0] ?? t('None'),
+              },
+            ]}
+            routes={[
+              {
+                label: t('Route active'),
+                detail:
+                  apiInfoItems.length > 0 ? t('Online') : t('Current domain'),
+                state: apiInfoItems.length > 0 ? 'online' : 'pending',
+              },
+              {
+                label: t('Auth configured'),
+                detail: preferredKey ? t('Secured') : t('Needs API key'),
+                state: preferredKey ? 'online' : 'waiting',
+              },
+              {
+                label: t('Setup guide'),
+                detail: `${completedStepCount}/${startSteps.length}`,
+                state: setupComplete ? 'online' : 'pending',
+              },
+            ]}
+          />
           <div id={setupGuideId} hidden={!setupGuideExpanded}>
             {setupGuideExpanded && (
               <CardStaggerContainer className='grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]'>
-                <CardStaggerItem className='bg-card h-full overflow-hidden rounded-2xl border shadow-xs'>
+                <CardStaggerItem className='bg-card h-full overflow-hidden rounded-[2px] border'>
                   <div className='relative h-full overflow-hidden p-4 sm:p-5'>
                     <SetupGuideBackdrop />
                     <div className='relative grid gap-5 lg:grid-cols-[minmax(0,1fr)_21rem]'>
                       <div className='flex min-w-0 flex-col gap-5'>
                         <div className='flex flex-wrap items-start justify-between gap-3'>
                           <div className='flex max-w-2xl flex-col gap-1'>
-                            <div className='text-muted-foreground flex items-center gap-2 text-xs font-medium tracking-wider uppercase'>
-                              <ListChecks
-                                className='size-3.5'
-                                aria-hidden='true'
-                              />
-                              {t('Get started')}
-                            </div>
-                            <h3 className='text-xl font-semibold tracking-tight sm:text-2xl'>
-                              {t('Build on your API gateway in minutes')}
-                            </h3>
+                            <BoardSectionHead
+                              mark='启'
+                              eyebrow={t('Get started')}
+                              title={t('Build on your API gateway in minutes')}
+                            />
                             <p className='text-muted-foreground max-w-xl text-sm leading-relaxed'>
                               {t(
                                 'A focused home for keys, balance, routing, and service health.'
@@ -692,16 +658,7 @@ export function OverviewDashboard() {
                           </div>
                         </div>
 
-                        <ol className='bg-background/45 rounded-2xl border p-2 backdrop-blur'>
-                          {startSteps.map((step, index) => (
-                            <StartStepItem
-                              key={step.title}
-                              step={step}
-                              index={index}
-                              isLast={index === startSteps.length - 1}
-                            />
-                          ))}
-                        </ol>
+                        <JourneyList steps={startSteps} />
                       </div>
 
                       <RequestPreview
@@ -712,21 +669,14 @@ export function OverviewDashboard() {
                   </div>
                 </CardStaggerItem>
 
-                <CardStaggerItem className='bg-card h-full rounded-2xl border p-4 shadow-xs sm:p-5'>
+                <CardStaggerItem className='bg-card h-full rounded-[2px] border p-4 sm:p-5'>
                   <div className='flex h-full flex-col gap-4'>
-                    <div className='flex flex-col gap-1'>
-                      <div className='text-muted-foreground text-xs font-medium tracking-wider uppercase'>
-                        {t('Recommended actions')}
-                      </div>
-                      <h3 className='text-lg font-semibold tracking-tight'>
-                        {t('Keep the platform ready')}
-                      </h3>
-                    </div>
-                    <div className='grid gap-2'>
-                      {visibleQuickActions.map((action) => (
-                        <QuickActionItem key={action.title} action={action} />
-                      ))}
-                    </div>
+                    <BoardSectionHead
+                      mark='路'
+                      eyebrow={t('Recommended actions')}
+                      title={t('Keep the platform ready')}
+                    />
+                    <GuideIndex entries={visibleQuickActions} />
                   </div>
                 </CardStaggerItem>
               </CardStaggerContainer>
@@ -734,7 +684,7 @@ export function OverviewDashboard() {
           </div>
           {!setupGuideExpanded && !setupComplete && (
             <CardStaggerContainer>
-              <CardStaggerItem className='bg-card overflow-hidden rounded-2xl border shadow-xs'>
+              <CardStaggerItem className='bg-card overflow-hidden rounded-[2px] border'>
                 <div className='relative overflow-hidden px-4 py-3 sm:px-5'>
                   <SetupGuideBackdrop compact />
                   <div className='relative flex flex-wrap items-center justify-between gap-3'>

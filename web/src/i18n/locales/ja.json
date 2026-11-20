@@ -9116,6 +9116,7 @@
     "Edit {{group}}": "{{group}} を編集",
     "{{count}} groups selected": "{{count}} 件のグループを選択中",
     "Edit selected": "選択項目を編集",
-    "Select groups to edit them together": "グループを選択するとまとめて編集できます"
+    "Select groups to edit them together": "グループを選択するとまとめて編集できます",
+    "preset.starpost": "星駅 StarPost"
   }
 }

@@ -9116,6 +9116,7 @@
     "Edit {{group}}": "Sửa {{group}}",
     "{{count}} groups selected": "Đã chọn {{count}} nhóm",
     "Edit selected": "Sửa mục đã chọn",
-    "Select groups to edit them together": "Chọn các nhóm để sửa cùng lúc"
+    "Select groups to edit them together": "Chọn các nhóm để sửa cùng lúc",
+    "preset.starpost": "Starpost"
   }
 }

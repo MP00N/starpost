@@ -9116,6 +9116,7 @@
     "Edit {{group}}": "编辑 {{group}}",
     "{{count}} groups selected": "已选择 {{count}} 个分组",
     "Edit selected": "编辑所选",
-    "Select groups to edit them together": "勾选分组后可批量编辑"
+    "Select groups to edit them together": "勾选分组后可批量编辑",
+    "preset.starpost": "星驿"
   }
 }
