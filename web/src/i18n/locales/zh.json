@@ -1,5 +1,8 @@
 {
   "translation": {
+    "360": "360",
+    "1000": "1000",
+    "10000": "10000",
     "Automatically create API key": "自动创建 API Key",
     "Leave unbound to keep legacy billing. A bound group becomes a subscription group automatically and is covered only by plans bound to it.": "不绑定分组即沿用旧版计费。绑定后，该分组会自动成为订阅分组，且仅由绑定到该分组的套餐覆盖。",
     "Bind a subscription group to enable this option.": "请先绑定订阅分组以启用此选项。",
@@ -8,9 +11,6 @@
     "Subscription group": "订阅分组",
     "Subscription group does not exist: {{group}}": "订阅分组不存在：{{group}}",
     "Bind at least one subscription plan to group {{group}}": "请至少绑定一个订阅套餐到分组 {{group}}",
-    "360": "360",
-    "1000": "1000",
-    "10000": "10000",
     "_copy": "_复制",
     "，": "，",
     ", and": "，和",
