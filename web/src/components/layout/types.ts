@@ -20,19 +20,6 @@ import type { LinkProps } from '@tanstack/react-router'
 import type { TFunction } from 'i18next'
 
 /**
- * Counters shown on sidebar entries.
- *
- * Separate from the nav definition so the counts can come from live queries
- * without the nav structure having to know where they originate.
- */
-export type SidebarBadges = {
-  /** Task models whose price needs attention, on the entries leading to model pricing */
-  modelPricing?: string
-  /** Open billing anomalies, shown on the reconciliation entry */
-  billingAnomaly?: string
-}
-
-/**
  * Base navigation item type
  */
 type BaseNavItem = {
@@ -129,6 +116,8 @@ export type SidebarViewParent = {
 export type SidebarBadges = {
   /** Task models whose price needs attention, on the entries leading to model pricing */
   modelPricing?: string
+  /** Open billing anomalies, shown on the reconciliation entry */
+  billingAnomaly?: string
 }
 
 /**
