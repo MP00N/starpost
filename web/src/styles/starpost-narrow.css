@@ -127,3 +127,25 @@
     gap: 6px;
   }
 }
+
+/* ── 8 · 驿报表格在窄屏吞掉模型名 ─────────────────────────────────────────
+ * `.sp-bulletin-row` is a five-column grid sized for desktop:
+ *   序号 · 端点 · 模型 · 延迟 · 结果
+ * At 360px the 8rem model column is the first to go and `minmax(0, 1fr)` on the
+ * endpoint column absorbs everything left, so the row reads as
+ * "endpoint · latency · result" and the model — the thing the table is about —
+ * disappears. Fold it onto a second line instead of dropping it. */
+@media (max-width: 639px) {
+  .sp-bulletin-row {
+    grid-template-columns: 1.7rem minmax(0, 1fr) 4rem 3rem;
+    row-gap: 0.15rem;
+  }
+
+  /* 模型名移到端点下面，跨第 2–3 列，仍与序号左对齐 */
+  .sp-bulletin-row > :nth-child(3) {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    font-size: 11px;
+    color: color-mix(in oklch, var(--foreground) 62%, transparent);
+  }
+}

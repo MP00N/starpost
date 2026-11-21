@@ -384,9 +384,13 @@ func migrateDB() error {
 		&SupportMessage{},
 		&CasbinRule{},
 		&AuthzRole{},
-		&UserAccessToken{},
+&UserAccessToken{},
 		&RegistrationEmail{},
 		&OAuthBindReward{},
+		// 对账的异常台账。遗漏这张表时，对账页能打开、统计能算，
+		// 但异常列表一查就报 "no such table: billing_anomalies"，
+		// 而且只在有异常时才看得到——新库上空运行看不出来。
+		&BillingAnomaly{},
 	)
 	if err != nil {
 		return err
@@ -469,8 +473,11 @@ func migrateDBFast() error {
 		{&SystemTaskLock{}, "SystemTaskLock"},
 		{&SupportConversation{}, "SupportConversation"},
 		{&SupportMessage{}, "SupportMessage"},
-		{&RegistrationEmail{}, "RegistrationEmail"},
+{&RegistrationEmail{}, "RegistrationEmail"},
 		{&OAuthBindReward{}, "OAuthBindReward"},
+		// 同步维护在这里：这条路径是并行迁移版，和上面的串行列表不能只补一边，
+		// 否则「快迁移」开关一开就又少这张表。
+		{&BillingAnomaly{}, "BillingAnomaly"},
 	}
 	// 动态计算migration数量，确保errChan缓冲区足够大
 	errChan := make(chan error, len(migrations))
