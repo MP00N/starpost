@@ -36,7 +36,7 @@ export function Home() {
   const { resolvedTheme } = useTheme()
   const { auth } = useAuthStore()
   const isAuthenticated = !!auth.user
-  const { content, isLoaded, isUrl } = useHomePageContent()
+  const { content, isLoaded, isUrl, style } = useHomePageContent()
 
   const syncIframePreferences = useCallback(() => {
     try {
