@@ -311,12 +311,21 @@ func UpdateOption(c *gin.Context) {
 			return
 		}
 	}
-	// Reject the read-only sentinel that GetOptions emits for already-set
-	// sensitive fields. The frontend skips unchanged password fields, but
-	// guard here as well so a stale client can never accidentally overwrite
-	// a real secret with the placeholder.
+	// GetOptions replaces every already-set secret with a sentinel, and the
+	// console echoes the form back verbatim, so a save that touches any other
+	// field on the same page also carries the sentinel here. Answering success
+	// without writing anything made that look saved: the page said "saved",
+	// the column stayed empty, and the provider then refused to switch on with
+	// "enter the client id and secret first".
+	//
+	// Refuse instead of pretending. The console skips the sentinel now, so this
+	// only fires for a caller that really did send it — telling it the truth is
+	// better than a success it cannot distinguish from a write.
 	if option.Value == common.SensitiveOptionPlaceholder {
-		c.JSON(http.StatusOK, gin.H{"success": true, "message": ""})
+		c.JSON(http.StatusOK, gin.H{
+			"success": false,
+			"message": "This field already holds a value; send a new one to replace it.",
+		})
 		return
 	}
 	if option.Key == "EpayGateways" {
@@ -592,7 +601,11 @@ func UpdateOption(c *gin.Context) {
 	}
 	switch option.Key {
 	case "GitHubOAuthEnabled":
-		if option.Value == "true" && common.GitHubClientId == "" {
+		// Both halves are required: GitHub rejects the token exchange without a
+		// secret, so enabling on a client id alone leaves a login button that
+		// only ever fails. Checking both here is what makes the console's
+		// error actionable while the user is still on the page.
+		if option.Value == "true" && (common.GitHubClientId == "" || common.GitHubClientSecret == "") {
 			common.ApiErrorT(c, "Cannot enable {{provider}}. Enter the {{provider}} Client ID and Client Secret first.", map[string]any{"provider": "GitHub OAuth"})
 			return
 		}

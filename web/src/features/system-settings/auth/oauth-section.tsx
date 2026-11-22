@@ -57,6 +57,12 @@ import {
 } from './oauth-callback-url'
 
 /**
+ * What `GetOptions` returns in place of a secret it already holds. Must match
+ * `common.SensitiveOptionPlaceholder` on the server.
+ */
+const SENSITIVE_PLACEHOLDER = '***'
+
+/**
  * react-hook-form 7 treats dotted `name` strings as nested paths. To keep
  * form state, schema validation, and dirty tracking aligned, the
  * `discord.*` and `oidc.*` fields are modeled as nested objects here and
@@ -356,9 +362,20 @@ export function OAuthSection(props: OAuthSectionProps) {
     }
 
     const normalized = normalizeFormValues(finalValues)
+    // A secret the server already holds comes back as this sentinel, never as
+    // the real value. Treat the sentinel as "unchanged" rather than as an edit:
+    // sending it wrote nothing (the server treats it as "leave alone") while
+    // the form looked saved, so the field silently stayed empty and the
+    // provider refused to enable with "enter the id and secret first".
+    const isUnchangedSecret = (key: keyof FlatOAuthDefaults) =>
+      normalized[key] === SENSITIVE_PLACEHOLDER &&
+      (baselineRef.current[key] ?? '') === SENSITIVE_PLACEHOLDER
     const changedKeys = (
       Object.keys(normalized) as Array<keyof FlatOAuthDefaults>
-    ).filter((key) => normalized[key] !== baselineRef.current[key])
+    ).filter(
+      (key) =>
+        normalized[key] !== baselineRef.current[key] && !isUnchangedSecret(key)
+    )
 
     if (changedKeys.length === 0) {
       toast.info(t('No changes to save'))
