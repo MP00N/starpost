@@ -9532,7 +9532,7 @@
     "{{count}} groups selected": "{{count}} groups selected",
     "Edit selected": "Edit selected",
     "Select groups to edit them together": "Select groups to edit them together",
-    "preset.starpost": "Starpost",
+    "preset.starpost": "StarPost",
     "`, and `-nothinking` suffixes while routing to the correct Gemini variant.": "`, and `-nothinking` suffixes while routing to the correct Gemini variant.",
     "Adapt `-thinking` suffix requests to Anthropic native thinking behavior while keeping billing predictable.": "Adapt `-thinking` suffix requests to Anthropic native thinking behavior while keeping billing predictable.",
     "Captcha is enabled but site key is empty.": "Captcha is enabled but site key is empty.",

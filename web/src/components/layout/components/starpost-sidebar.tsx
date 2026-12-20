@@ -47,7 +47,7 @@ const INDEX_MARKS = ['壹', '貳', '叁', '肆', '伍', '陸']
 export function StarPostSidebarHead(props: { title?: string | null }) {
   const { t } = useTranslation()
   const { status } = useStatus()
-  const name = props.title || status?.system_name || '星驿'
+  const name = props.title || status?.system_name || '星驿 StarPost'
 
   return (
     <div className='sp-side-head'>

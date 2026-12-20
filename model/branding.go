@@ -21,7 +21,7 @@ const (
 	brandLogoOption       = "Logo"
 
 	// 显示名与图形标识。图形放在 public/ 下，前端可当 logo 和 favicon 用。
-	StarPostSystemName = "星驿"
+	StarPostSystemName = "星驿 StarPost"
 	StarPostLogo       = "/starpost-mark.svg"
 )
 

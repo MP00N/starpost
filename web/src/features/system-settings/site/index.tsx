@@ -30,7 +30,7 @@ const defaultSiteSettings: SiteSettings = {
   NoticePopupMode: 'home',
   NoticePopupOnDashboardEnabled: false,
   NoticeHeaderButtonMode: 'popover',
-  SystemName: 'New API',
+  SystemName: '星驿 StarPost',
   Logo: '',
   Footer: '',
   About: '',

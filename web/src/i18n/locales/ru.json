@@ -9532,7 +9532,7 @@
     "{{count}} groups selected": "Выбрано групп: {{count}}",
     "Edit selected": "Изменить выбранные",
     "Select groups to edit them together": "Выберите группы, чтобы изменить их вместе",
-    "preset.starpost": "Starpost",
+    "preset.starpost": "StarPost",
     "`, and `-nothinking` suffixes while routing to the correct Gemini variant.": "суффиксы `, и `-nothinking` при маршрутизации к правильному варианту Gemini.",
     "Adapt `-thinking` suffix requests to Anthropic native thinking behavior while keeping billing predictable.": "Адаптировать запросы с суффиксом `-thinking` к собственному режиму размышления Anthropic, сохраняя предсказуемость биллинга.",
     "Captcha is enabled but site key is empty.": "Captcha включена, но ключ сайта пуст.",

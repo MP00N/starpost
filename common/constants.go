@@ -14,7 +14,7 @@ var StartTime = time.Now().Unix() // unit: second
 var Version = "v0.0.0"            // this hard coding will be replaced automatically when building, no need to manually change
 // 星驿的站点名与标识。这两条是数据库里没有对应记录时用的内置值；管理员设置过
 // 就以库里的为准（见 model.EnsureStarPostBranding）。
-var SystemName = "星驿"
+var SystemName = "星驿 StarPost"
 var Footer = ""
 
 // UserBannedMessage is optional administrator-controlled HTML shown when a

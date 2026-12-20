@@ -9532,7 +9532,7 @@
     "{{count}} groups selected": "已选择 {{count}} 个分组",
     "Edit selected": "编辑所选",
     "Select groups to edit them together": "勾选分组后可批量编辑",
-    "preset.starpost": "星驿",
+    "preset.starpost": "星驿 StarPost",
     "`, and `-nothinking` suffixes while routing to the correct Gemini variant.": "`, 和 `-nothinking` 后缀，同时路由到正确的 Gemini 变体。",
     "Adapt `-thinking` suffix requests to Anthropic native thinking behavior while keeping billing predictable.": "将带 `-thinking` 后缀的请求适配为 Anthropic 原生思考请求，并保持计费可预测。",
     "Captcha is enabled but site key is empty.": "验证码已启用，但站点密钥为空。",

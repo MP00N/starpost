@@ -9532,7 +9532,7 @@
     "{{count}} groups selected": "{{count}} 件のグループを選択中",
     "Edit selected": "選択項目を編集",
     "Select groups to edit them together": "グループを選択するとまとめて編集できます",
-    "preset.starpost": "星駅 StarPost",
+    "preset.starpost": "星驿 StarPost",
     "`, and `-nothinking` suffixes while routing to the correct Gemini variant.": "`, および `-nothinking` サフィックスを、正しい Gemini バリアントにルーティングする際に使用します。",
     "Adapt `-thinking` suffix requests to Anthropic native thinking behavior while keeping billing predictable.": "`-thinking` サフィックス付きリクエストを Anthropic ネイティブの思考動作に適配し、課金を予測可能に保ちます。",
     "Captcha is enabled but site key is empty.": "Captcha は有効ですが、サイトキーが空です。",
