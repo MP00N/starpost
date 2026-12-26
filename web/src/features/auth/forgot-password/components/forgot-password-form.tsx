@@ -174,6 +174,7 @@ export function ForgotPasswordForm({
               key={captchaWidgetKey}
               apiEndpoint={capApiEndpoint}
               onVerify={setCaptchaToken}
+              onError={() => setCaptchaToken('')}
               onReset={() => setCaptchaToken('')}
             />
           </div>

@@ -25,8 +25,19 @@ interface CapProps {
   onReset?: () => void
 }
 
-const CAP_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/cap-widget@0.1.50'
+// The widget and its pako/wasm helpers are self-hosted under web/public so
+// pages keep working on networks that cannot reach cdn.jsdelivr.net.
+const CAP_SCRIPT_URL = '/cap-widget/cap-widget-0.1.50.min.js'
+const CAP_PAKO_URL = '/cap-widget/pako_inflate-2.1.0.min.js'
+const CAP_CUSTOM_WASM_URL = '/cap-widget/cap_wasm_bg-0.0.7.wasm'
 const CAP_SCRIPT_ID = 'cap-widget-script'
+
+declare global {
+  interface Window {
+    CAP_PAKO_URL?: string
+    CAP_CUSTOM_WASM_URL?: string
+  }
+}
 
 declare module 'react' {
   namespace JSX {
@@ -48,14 +59,24 @@ export function Cap(props: CapProps) {
   const onReset = props.onReset
 
   useEffect(() => {
+    // The widget reads these globals while the script evaluates (the wasm
+    // module is prefetched immediately), so they must be set beforehand.
+    window.CAP_PAKO_URL = window.CAP_PAKO_URL || CAP_PAKO_URL
+    window.CAP_CUSTOM_WASM_URL =
+      window.CAP_CUSTOM_WASM_URL || CAP_CUSTOM_WASM_URL
+
     if (document.querySelector(`#${CAP_SCRIPT_ID}`)) return
 
     const script = document.createElement('script')
     script.id = CAP_SCRIPT_ID
     script.src = CAP_SCRIPT_URL
     script.defer = true
+    script.onerror = () => {
+      script.remove()
+      onError?.('Cap widget failed to load')
+    }
     document.head.appendChild(script)
-  }, [])
+  }, [onError])
 
   useEffect(() => {
     const widget = widgetRef.current

@@ -377,6 +377,10 @@ export function CheckinCalendarCard({
               onVerify={(token) => {
                 doCheckin(token)
               }}
+              onError={() => {
+                setCaptchaWidgetKey((v) => v + 1)
+                setCaptchaToken('')
+              }}
               onReset={() => {
                 setCaptchaWidgetKey((v) => v + 1)
                 setCaptchaToken('')

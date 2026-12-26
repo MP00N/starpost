@@ -472,6 +472,10 @@ export function SignUpForm({
               key={captchaWidgetKey}
               apiEndpoint={capApiEndpoint}
               onVerify={setCaptchaToken}
+              onError={() => {
+                setCaptchaToken('')
+                toast.error(t('Verification failed. Please try again.'))
+              }}
               onReset={() => setCaptchaToken('')}
             />
           </div>

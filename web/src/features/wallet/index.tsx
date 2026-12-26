@@ -495,6 +495,10 @@ export function Wallet(props: WalletProps) {
               key={redemptionCaptchaKey}
               apiEndpoint={capApiEndpoint}
               onVerify={(token) => void redeem(token)}
+              onError={() => {
+                setRedemptionCaptchaKey((value) => value + 1)
+                setCaptchaToken('')
+              }}
               onReset={() => {
                 setRedemptionCaptchaKey((value) => value + 1)
                 setCaptchaToken('')
